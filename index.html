@@ -177,6 +177,20 @@ body.publicMode .dotMotionLayer[data-kind="sale"] i::after{content:none!importan
 #dotProjection.projected .dotProjectBeam{opacity:.9!important}
 #dotProjection .dotProjectScreen{transition:transform 1.25s cubic-bezier(.2,.75,.25,1),opacity 1.1s ease .18s,filter 1.1s ease!important}
 @media(prefers-reduced-motion:reduce){#dotProjection{background:rgba(9,9,19,.82)!important}}
+
+/* Optical alignment: projector lens -> centered projection, mascot operates projector */
+#dotProjection .dotProjectBeam{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;left:0!important;right:0!important;bottom:auto!important;transform:none!important;clip-path:polygon(var(--lens-x,85%) var(--lens-y,82%),var(--screen-left,20%) var(--screen-top,22%),var(--screen-left,20%) var(--screen-bottom,70%))!important;background:radial-gradient(ellipse at var(--lens-x,85%) var(--lens-y,82%),rgba(255,244,201,.66),rgba(255,247,216,.28) 35%,rgba(255,255,255,.06) 72%,transparent 100%)!important;filter:blur(8px)!important;z-index:2!important}
+#dotProjection.fromRight .dotProjectBeam{transform:none!important}
+#dotProjection .dotProjectCharacter{left:-260px!important;bottom:4%!important}
+#dotProjection.fromRight .dotProjectCharacter{left:auto!important;right:-260px!important}
+#dotProjection.entered .dotProjectCharacter{left:6%!important}
+#dotProjection.fromRight.entered .dotProjectCharacter{left:auto!important;right:6%!important}
+#dotProjection .dotProjectMachine{left:20%!important;bottom:5%!important}
+#dotProjection.fromRight .dotProjectMachine{left:auto!important;right:20%!important}
+#dotProjection.unfold .dotProjectCharacter{left:11%!important}
+#dotProjection.fromRight.unfold .dotProjectCharacter{left:auto!important;right:11%!important}
+#dotProjection .dotProjectScreen{z-index:6!important}
+@media(max-width:600px){#dotProjection .dotProjectMachine{left:26%!important}#dotProjection.fromRight .dotProjectMachine{right:26%!important;left:auto!important}}
 </style></head><body><div id="authPanel" class="auth box hidden"><h2>📦 כניסה ל-Dot - מלאי</h2><p class="muted">כניסת מנהל באמצעות מייל וסיסמה. לשמירה קבועה השתמש במנהל הסיסמאות של הדפדפן.</p><form id="login" method="post" action="#" autocomplete="on"><input id="email" type="email" name="username" autocomplete="username" placeholder="כתובת האימייל" required><input id="password" type="password" name="password" autocomplete="current-password" placeholder="סיסמה" required><button class="main">כניסה</button></form><p id="loginMsg" aria-live="polite"></p></div>
 <div id="app" class="wrap"><header><div><h1 id="siteTitle">DoT Studio</h1><small id="who"></small></div><div class="row"><button id="adminButton" type="button">כניסת מנהל</button><button id="designOpen" type="button">✨ סטודיו לעיצוב</button><button id="reload">רענון</button><button class="main" id="add">＋ הוספת מוצר</button><button id="logout">התנתקות</button></div></header>
 <section id="brandHero" class="brandHero"><img src="dot-new-logo.png" alt="DoT - When creativity connects"><div class="brandCopy"><span>WELCOME TO DoT</span><h2>DoT | המקום שבו רעיונות הופכים למציאות</h2><p>מגלים. מתאהבים. יוצרים.</p><a href="#products">גלו את הקולקציה ↓</a></div></section><div class="stats"><div class="stat">מוצרים<strong id="metricProducts">0</strong></div><div class="stat">יחידות<strong id="metricUnits">0</strong></div><div class="stat">מלאי אוזל<strong id="metricLow">0</strong></div><div class="stat">אזל מהמלאי<strong id="metricOut">0</strong></div></div>
@@ -271,8 +285,15 @@ $('products').addEventListener('click',async e=>{
  if(reduced){stage.classList.add('projected');character.src='dot-pose-3.webp';close.focus();return}
  await pause(60);if(closed)return;stage.classList.add('entered');character.src='dot-pose-2.webp';
  await pause(850);if(closed)return;character.src='dot-pose-3.webp';stage.classList.add('smile');
- await pause(750);if(closed)return;stage.classList.add('unfold');character.src='dot-pose-6.webp';
- await pause(700);if(closed)return;stage.classList.add('projected');close.focus();
+ await pause(750);if(closed)return;stage.classList.add('unfold');character.src='dot-pose-3.webp';
+ await pause(700);if(closed)return;
+ const lens=machine.getBoundingClientRect(),projection=screen.getBoundingClientRect();
+ const lensX=fromRight?lens.left+lens.width*.18:lens.right-lens.width*.18;
+ const lensY=lens.top+lens.height*.35;
+ const edgeX=fromRight?projection.right:projection.left;
+ stage.style.setProperty('--lens-x',lensX+'px');stage.style.setProperty('--lens-y',lensY+'px');
+ stage.style.setProperty('--screen-left',edgeX+'px');stage.style.setProperty('--screen-top',(projection.top+projection.height*.08)+'px');stage.style.setProperty('--screen-bottom',(projection.bottom-projection.height*.08)+'px');
+ stage.classList.add('projected');close.focus();
 },true);
 
 // Customer-only product showcase. Never opens in admin mode.
