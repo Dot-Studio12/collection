@@ -140,6 +140,43 @@ body.publicMode .dotMotionLayer[data-kind="sale"] i::after{content:none!importan
 @keyframes dotSpriteTravelRight{0%{translate:100vw 0}100%{translate:0 0}}
 @media(max-width:600px){#productShowcase .showcaseContent>div:last-child{width:125px!important;bottom:10vh!important}}
 @media(prefers-reduced-motion:reduce){#productShowcase .showcaseContent>div:last-child{animation:none!important}#productShowcase .showcasePhoto{transition:none!important;transform:none!important;opacity:1!important}}
+
+/* In-page pickup sequence: anchored to actual clicked product card */
+#dotPickupStage{position:fixed;inset:0;z-index:99998;pointer-events:none;overflow:hidden}
+#dotPickupActor{position:fixed;width:clamp(110px,15vw,190px);height:auto;transition:left .95s cubic-bezier(.3,.7,.2,1),top .95s cubic-bezier(.3,.7,.2,1);filter:drop-shadow(0 10px 9px #0003)}
+#dotPickupCard{position:fixed;object-fit:contain;border:5px solid white;border-radius:14px;background:white;box-shadow:0 14px 32px #0004;transition:left .75s cubic-bezier(.2,.75,.2,1),top .75s cubic-bezier(.2,.75,.2,1),width .75s,height .75s,transform .75s;transform-origin:center}
+@media(prefers-reduced-motion:reduce){#dotPickupActor,#dotPickupCard{transition:none!important}}
+
+/* Cinematic customer-only projection */
+#dotProjection{position:fixed;inset:0;z-index:999999;background:radial-gradient(circle at center,#262138 0%,#100e19 80%);overflow:hidden;direction:rtl}
+#dotProjection .dotProjectCharacter{position:absolute;width:clamp(110px,20vw,230px);bottom:5%;left:-260px;transition:left .85s ease-out,right .85s ease-out;z-index:4;filter:drop-shadow(0 10px 12px #0008)}
+#dotProjection.fromRight .dotProjectCharacter{left:auto;right:-260px;transform:scaleX(-1)}
+#dotProjection.entered .dotProjectCharacter{left:4%}
+#dotProjection.fromRight.entered .dotProjectCharacter{left:auto;right:4%}
+#dotProjection .dotProjectMachine{position:absolute;width:clamp(85px,13vw,145px);bottom:5%;left:19%;z-index:5;opacity:0;transform:scale(.25) rotate(-20deg);transition:opacity .5s,transform .65s cubic-bezier(.15,.85,.25,1)}
+#dotProjection.fromRight .dotProjectMachine{left:auto;right:19%;transform:scale(.25) rotate(20deg) scaleX(-1)}
+#dotProjection.unfold .dotProjectMachine{opacity:1;transform:scale(1) rotate(0)}
+#dotProjection.fromRight.unfold .dotProjectMachine{transform:scaleX(-1)}
+#dotProjection .dotProjectBeam{position:absolute;left:24%;bottom:21%;width:70vw;height:60vh;background:linear-gradient(90deg,#fff3,#fff1 60%,transparent);clip-path:polygon(0 45%,100% 0,100% 100%);filter:blur(13px);opacity:0;transition:opacity .7s;pointer-events:none}
+#dotProjection.fromRight .dotProjectBeam{left:auto;right:24%;transform:scaleX(-1)}
+#dotProjection.projected .dotProjectBeam{opacity:.8}
+#dotProjection .dotProjectScreen{position:absolute;inset:7% 8% 17%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;opacity:0;transform:scale(.2);filter:blur(15px);transition:transform 1s cubic-bezier(.2,.75,.25,1),opacity .7s,filter 1s;z-index:3;pointer-events:none}
+#dotProjection.projected .dotProjectScreen{opacity:1;transform:scale(1);filter:blur(0)}
+#dotProjection .dotProjectScreen img{max-width:100%;max-height:75%;object-fit:contain;border-radius:16px;box-shadow:0 0 80px #fff3,0 15px 55px #0008;background:#fff;padding:8px}
+#dotProjection .dotProjectScreen strong{color:white;font-size:clamp(20px,3vw,34px);text-shadow:0 2px 10px #000}
+#dotProjection .dotProjectClose{position:absolute;top:16px;right:16px;z-index:10;background:white;color:#263042;border:0;border-radius:25px;padding:12px 20px;font-weight:800;cursor:pointer}
+@media(max-width:600px){#dotProjection .dotProjectScreen{inset:12% 5% 26%}#dotProjection .dotProjectCharacter{width:110px}#dotProjection .dotProjectMachine{width:85px;left:25%}#dotProjection.fromRight .dotProjectMachine{right:25%;left:auto}}
+@media(prefers-reduced-motion:reduce){#dotProjection *{transition:none!important}}
+
+/* Stage lighting: visible catalog -> gradual dim -> projector beam -> image */
+#dotProjection{background:rgba(9,9,19,.06)!important;transition:background-color .75s ease!important}
+#dotProjection.entered{background:rgba(9,9,19,.42)!important}
+#dotProjection.unfold{background:rgba(9,9,19,.68)!important}
+#dotProjection.projected{background:rgba(9,9,19,.82)!important}
+#dotProjection .dotProjectBeam{opacity:0!important;transition:opacity 1.05s ease!important;mix-blend-mode:screen}
+#dotProjection.projected .dotProjectBeam{opacity:.9!important}
+#dotProjection .dotProjectScreen{transition:transform 1.25s cubic-bezier(.2,.75,.25,1),opacity 1.1s ease .18s,filter 1.1s ease!important}
+@media(prefers-reduced-motion:reduce){#dotProjection{background:rgba(9,9,19,.82)!important}}
 </style></head><body><div id="authPanel" class="auth box hidden"><h2>📦 כניסה ל-Dot - מלאי</h2><p class="muted">כניסת מנהל באמצעות מייל וסיסמה. לשמירה קבועה השתמש במנהל הסיסמאות של הדפדפן.</p><form id="login" method="post" action="#" autocomplete="on"><input id="email" type="email" name="username" autocomplete="username" placeholder="כתובת האימייל" required><input id="password" type="password" name="password" autocomplete="current-password" placeholder="סיסמה" required><button class="main">כניסה</button></form><p id="loginMsg" aria-live="polite"></p></div>
 <div id="app" class="wrap"><header><div><h1 id="siteTitle">DoT Studio</h1><small id="who"></small></div><div class="row"><button id="adminButton" type="button">כניסת מנהל</button><button id="designOpen" type="button">✨ סטודיו לעיצוב</button><button id="reload">רענון</button><button class="main" id="add">＋ הוספת מוצר</button><button id="logout">התנתקות</button></div></header>
 <section id="brandHero" class="brandHero"><img src="dot-new-logo.png" alt="DoT - When creativity connects"><div class="brandCopy"><span>WELCOME TO DoT</span><h2>DoT | המקום שבו רעיונות הופכים למציאות</h2><p>מגלים. מתאהבים. יוצרים.</p><a href="#products">גלו את הקולקציה ↓</a></div></section><div class="stats"><div class="stat">מוצרים<strong id="metricProducts">0</strong></div><div class="stat">יחידות<strong id="metricUnits">0</strong></div><div class="stat">מלאי אוזל<strong id="metricLow">0</strong></div><div class="stat">אזל מהמלאי<strong id="metricOut">0</strong></div></div>
@@ -205,6 +242,39 @@ $('designForm').onsubmit=async e=>{e.preventDefault();if(!adminMode||!user)retur
 $('designReset').onclick=async()=>{if(!confirm('להשהות את כל העיצובים ולחזור למראה המקורי?'))return;for(const d of designs.filter(x=>x.published)){const {error}=await db.from('site_designs').update({published:false}).eq('id',d.id);if(error){$('designMsg').textContent=error.message;return}}previewDesign=null;await loadDesigns();$('designMsg').textContent='העיצוב המקורי יופיע ללקוחות.'};
 $('search').oninput=()=>{if(adminMode)return render();clearTimeout(searchTimer);searchTimer=setTimeout(()=>loadPublic(true),350)};$('catFilter').onchange=()=>adminMode?render():loadPublic(true);$('stateFilter').onchange=render;$('reload').onclick=load;document.addEventListener('visibilitychange',()=>{if(!document.hidden&&adminMode&&user)load()});window.addEventListener('focus',()=>{if(adminMode&&user)load()});$('logout').onclick=async()=>{adminMode=false;user=null;previewDesign=null;await db.auth.signOut();setMode();await load()};
 
+
+// Customer projector experience. Product remains linked to clicked catalog card.
+let dotProjectionBusy=false;
+$('products').addEventListener('click',async e=>{
+ if(adminMode||dotProjectionBusy)return;
+ const card=e.target.closest('.product');if(!card)return;
+ const photo=card.querySelector('img');if(!photo?.src)return;
+ e.stopImmediatePropagation();dotProjectionBusy=true;
+ const fromRight=Math.random()<.5;
+ const stage=document.createElement('div');stage.id='dotProjection';stage.setAttribute('role','dialog');stage.setAttribute('aria-modal','true');stage.setAttribute('aria-label','תצוגת מוצר מוגדלת');
+ const character=document.createElement('img');character.className='dotProjectCharacter';character.src='dot-pose-1.webp';character.alt='';
+ const machine=document.createElement('img');machine.className='dotProjectMachine';machine.src='dot-projector.webp';machine.alt='';
+ const beam=document.createElement('div');beam.className='dotProjectBeam';
+ const screen=document.createElement('div');screen.className='dotProjectScreen';
+ const picture=document.createElement('img');picture.src=photo.src;picture.alt=photo.alt||'תמונת מוצר';
+ const caption=document.createElement('strong');caption.textContent=card.querySelector('h3,h2')?.textContent||'';
+ const close=document.createElement('button');close.type='button';close.className='dotProjectClose';close.textContent='✕ סגירה';close.setAttribute('aria-label','סגירת תצוגת מוצר');
+ screen.append(picture,caption);stage.append(beam,character,machine,screen,close);document.body.append(stage);
+ stage.classList.toggle('fromRight',fromRight);
+ const previousOverflow=document.body.style.overflow;document.body.style.overflow='hidden';
+ let closed=false;
+ const finish=()=>{if(closed)return;closed=true;stage.remove();document.body.style.overflow=previousOverflow;document.removeEventListener('keydown',esc);dotProjectionBusy=false;card.focus?.()};
+ const esc=ev=>{if(ev.key==='Escape')finish()};
+ close.addEventListener('click',finish);stage.addEventListener('click',ev=>{if(ev.target===stage)finish()});document.addEventListener('keydown',esc);
+ const pause=ms=>new Promise(r=>setTimeout(r,ms));
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduced){stage.classList.add('projected');character.src='dot-pose-3.webp';close.focus();return}
+ await pause(60);if(closed)return;stage.classList.add('entered');character.src='dot-pose-2.webp';
+ await pause(850);if(closed)return;character.src='dot-pose-3.webp';stage.classList.add('smile');
+ await pause(750);if(closed)return;stage.classList.add('unfold');character.src='dot-pose-6.webp';
+ await pause(700);if(closed)return;stage.classList.add('projected');close.focus();
+},true);
+
 // Customer-only product showcase. Never opens in admin mode.
 const showcase=$('productShowcase');let showcaseReturnFocus=null;
 function closeShowcase(){showcase.classList.remove('show');showcase.setAttribute('aria-hidden','true');document.body.style.overflow='';if(showcaseReturnFocus?.isConnected)showcaseReturnFocus.focus()}
@@ -212,7 +282,7 @@ $('showcaseClose').addEventListener('click',closeShowcase);
 showcase.addEventListener('click',e=>{if(e.target===showcase)closeShowcase()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&showcase.classList.contains('show'))closeShowcase()});
 $('products').addEventListener('click',e=>{if(adminMode)return;const card=e.target.closest('.product');if(!card)return;const cards=[...$('products').querySelectorAll('.product')];const item=products[cards.indexOf(card)];if(!item)return;showcaseReturnFocus=card;showcase.classList.toggle('fromRight',Math.random()<.5);$('showcaseTitle').textContent=item.name;$('showcaseInfo').textContent=`${item.category} · ${cash(item.price)}${item.quantity===0?' · אזל מהמלאי':''}`;$('showcasePhoto').src=item.image_data||'';$('showcasePhoto').alt=item.name;showcase.classList.remove('show');void showcase.offsetWidth;showcase.classList.add('show');
-showcase.classList.remove('pose-grip','pose-lift','pose-present');
+showcase.classList.remove('pose-grip','pose-lift','pose-present');showcase.classList.add('pose-present');
 if(window.dotPoseTimers)window.dotPoseTimers.forEach(clearTimeout);
 const mascotFrame=showcase.querySelector('.showcaseMascot');
 const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
