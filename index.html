@@ -66,138 +66,21 @@ body.publicMode .product .img{height:235px;border-radius:16px;background:#fff8f1
 body.publicMode .product .img img{transition:transform .35s ease}
 body.publicMode .product:hover .img img{transform:scale(1.045)}
 body.publicMode .product:focus-visible{outline:3px solid #315a80;outline-offset:3px}
-#productShowcase{position:fixed;inset:0;z-index:2000;background:#152337c9;display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(8px)}
+  /* Simple product preview, customer only */
+#productShowcase{position:fixed;inset:0;z-index:2000;background:#172339b8;display:none;align-items:center;justify-content:center;padding:16px}
 #productShowcase.show{display:flex}
-#productShowcase .showcasePanel{width:min(940px,100%);max-height:92vh;overflow:auto;position:relative;background:linear-gradient(145deg,#fff,#fff7ef);border:2px solid #fff;border-radius:26px;box-shadow:0 30px 80px #0007;padding:clamp(16px,3vw,32px);direction:rtl}
-#productShowcase .showcaseClose{position:absolute;top:12px;left:12px;z-index:5;background:#233e5b;color:#fff;border-radius:50%;width:42px;height:42px;padding:0}
-#productShowcase .showcaseContent{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,230px);gap:16px;align-items:center}
-#productShowcase .showcasePhoto{width:100%;height:min(55vh,480px);object-fit:contain;border-radius:18px;background:#fff;box-shadow:0 4px 22px #23374a16;animation:showcaseLift .85s .5s both}
-#productShowcase .showcaseMascot{width:100%;max-height:250px;object-fit:contain;animation:mascotEnter .8s both;filter:drop-shadow(0 10px 10px #5b423833)}
-#productShowcase .showcaseCaption{font-size:clamp(19px,3vw,27px);font-weight:800;color:#273e5b;margin:10px 0}
-#productShowcase .showcaseInfo{color:#475569;line-height:1.7}
-@keyframes mascotEnter{from{opacity:0;transform:translateX(-100px) rotate(-8deg)}to{opacity:1;transform:translateX(0) rotate(0)}}
-@keyframes showcaseLift{from{opacity:.3;transform:translateY(75px) scale(.75) rotate(-3deg)}to{opacity:1;transform:translateY(0) scale(1) rotate(0)}}
-@media(max-width:600px){#productShowcase .showcaseContent{grid-template-columns:1fr}#productShowcase .showcaseMascot{height:115px}#productShowcase .showcasePhoto{height:40vh}}
-@media(prefers-reduced-motion:reduce){#productShowcase .showcasePhoto,#productShowcase .showcaseMascot{animation:none!important}body.publicMode .product{transition:none!important}}
-
-/* Boutique DoT polka-dot product presentation */
-#productShowcase .showcasePanel{background-color:#fff8ed!important;background-image:radial-gradient(#202938 1.7px,transparent 2px),linear-gradient(135deg,#fff9f0,#ffe9e5)!important;background-size:24px 24px,cover!important;border:5px solid #fff!important;box-shadow:0 0 0 2px #dfbd98,0 30px 80px #0008!important}
-#productShowcase .showcaseCaption{font-family:Arial,'Segoe UI',sans-serif!important;font-size:clamp(25px,4vw,42px)!important;color:#1c3048!important;letter-spacing:-.8px;background:#fffdf9e8;border-radius:12px;padding:10px 16px}
-#productShowcase .showcaseInfo{background:#fffdf9df;border-radius:12px;padding:8px 12px;font-size:17px;font-weight:650}
-#productShowcase .showcasePhoto{border:8px solid #fff;box-shadow:0 12px 35px #28384c33!important}
-#productShowcase .showcaseMascot{animation:dotWalk 1.4s ease-in-out both!important;transform-origin:bottom center}
-@keyframes dotWalk{0%{opacity:0;transform:translateX(-140vw) rotate(-9deg)}25%{opacity:1;transform:translateX(-75vw) rotate(6deg)}45%{transform:translateX(-38vw) rotate(-5deg)}65%{transform:translateX(-14vw) rotate(5deg)}85%{transform:translateX(0) rotate(-3deg)}100%{transform:translateX(0) rotate(0)}}
-#productShowcase .showcasePhoto{animation:dotLift 1.15s 1.1s cubic-bezier(.2,.8,.2,1) both!important}
-@keyframes dotLift{0%{opacity:0;transform:translate(-80px,100px) scale(.4) rotate(-9deg)}50%{opacity:1;transform:translate(-22px,30px) scale(.78) rotate(3deg)}100%{transform:translate(0,0) scale(1) rotate(0)}}
-/* Promotional confetti bursts from the bottom-left, without fictitious discount claims */
-body.publicMode .dotMotionLayer[data-kind="sale"] i{position:absolute!important;top:auto!important;bottom:4%!important;left:5%!important;width:8px!important;height:16px!important;background:var(--particle,#e55c80)!important;border-radius:2px!important;box-shadow:none!important;animation:confettiBurst var(--duration) ease-out infinite!important;animation-delay:var(--delay)!important}
-body.publicMode .dotMotionLayer[data-kind="sale"] i::after{content:none!important}
-@keyframes confettiBurst{0%{opacity:0;transform:translate(0,0) rotate(0) scale(.2)}10%{opacity:1}75%{opacity:.9}100%{opacity:0;transform:translate(calc(var(--dx) * 6),-85vh) rotate(760deg) scale(1)}}
-@media(prefers-reduced-motion:reduce){#productShowcase .showcaseMascot,#productShowcase .showcasePhoto{animation:none!important}}
-
-/* Coordinated mascot-and-product lift, direction alternates randomly per opening */
-#productShowcase .showcaseContent{position:relative;grid-template-columns:1fr!important;min-height:min(72vh,580px);padding-bottom:22px}
-#productShowcase .showcaseContent>div:first-child{position:relative;z-index:2;max-width:min(560px,78%);margin-inline:auto}
-#productShowcase .showcaseContent>div:last-child{position:absolute;z-index:3;bottom:5%;left:0;width:clamp(105px,21%,190px);pointer-events:none}
-#productShowcase.fromRight .showcaseContent>div:last-child{left:auto;right:0;transform:scaleX(-1)}
-#productShowcase .showcaseMascot{animation:mascotApproach 1.25s ease-out both!important;width:100%;max-height:260px}
-#productShowcase.fromRight .showcaseMascot{animation-name:mascotApproachRight!important}
-#productShowcase .showcasePhoto{transform-origin:bottom center;animation:mascotLift 1.35s 1.15s cubic-bezier(.2,.75,.25,1) both!important}
-@keyframes mascotApproach{0%{opacity:0;transform:translateX(-105vw) rotate(-8deg)}45%{opacity:1;transform:translateX(-35vw) rotate(6deg)}75%{transform:translateX(-7vw) rotate(-4deg)}100%{transform:translateX(0) rotate(0)}}
-@keyframes mascotApproachRight{0%{opacity:0;transform:translateX(105vw) rotate(8deg)}45%{opacity:1;transform:translateX(35vw) rotate(-6deg)}75%{transform:translateX(7vw) rotate(4deg)}100%{transform:translateX(0) rotate(0)}}
-@keyframes mascotLift{0%{opacity:0;transform:translateY(125px) scale(.38) rotate(-8deg)}24%{opacity:1;transform:translateY(110px) scale(.43) rotate(-6deg)}55%{transform:translateY(38px) scale(.72) rotate(3deg)}100%{transform:translateY(0) scale(1) rotate(0)}}
-#productShowcase .showcasePhoto{box-shadow:0 14px 34px #28384c3d!important}
-@media(max-width:600px){#productShowcase .showcaseContent>div:first-child{max-width:100%}#productShowcase .showcaseContent>div:last-child{width:105px;bottom:18%}}
-@media(prefers-reduced-motion:reduce){#productShowcase .showcaseMascot,#productShowcase .showcasePhoto{animation:none!important}}
-
-/* v3: staged approach, reach, grip, lift and settle */
-#productShowcase .showcaseContent>div:last-child{bottom:8%;z-index:5;transform-origin:bottom center}
-#productShowcase.fromRight .showcaseContent>div:last-child{transform:scaleX(-1)}
-#productShowcase .showcaseMascot{animation:dotStepIn 1.55s cubic-bezier(.2,.65,.25,1) both!important;transform-origin:50% 95%}
-#productShowcase.fromRight .showcaseMascot{animation-name:dotStepInRight!important}
-#productShowcase .showcasePhoto{animation:dotRealLift 2.5s cubic-bezier(.3,.05,.22,1) both!important;transform-origin:50% 85%}
-#productShowcase .showcaseContent>div:last-child:after{content:'';position:absolute;width:clamp(25px,5vw,43px);height:clamp(13px,2.5vw,22px);border-radius:50% 45% 50% 45%;background:linear-gradient(120deg,#fff9f0,#e6d0b8);border:2px solid #a98a70;top:44%;right:-12%;z-index:8;box-shadow:0 2px 6px #0002;transform-origin:15% 50%;animation:dotReach 2.7s ease-in-out both}
-#productShowcase .showcaseContent>div:last-child:before{content:'';position:absolute;width:clamp(26px,5vw,45px);height:clamp(12px,2.4vw,20px);border-radius:45%;background:linear-gradient(120deg,#fff9f0,#dfc5ad);border:2px solid #a98a70;top:56%;right:-14%;z-index:8;transform-origin:15% 50%;animation:dotReachLow 2.7s ease-in-out both}
-@keyframes dotStepIn{0%{opacity:0;transform:translateX(-85vw) translateY(12px) rotate(-8deg)}22%{opacity:1;transform:translateX(-55vw) translateY(-8px) rotate(6deg)}42%{transform:translateX(-27vw) translateY(9px) rotate(-4deg)}62%{transform:translateX(-5vw) translateY(-3px) rotate(3deg)}75%,100%{transform:translateX(0) translateY(0) rotate(0)}}
-@keyframes dotStepInRight{0%{opacity:0;transform:translateX(85vw) translateY(12px) rotate(8deg)}22%{opacity:1;transform:translateX(55vw) translateY(-8px) rotate(-6deg)}42%{transform:translateX(27vw) translateY(9px) rotate(4deg)}62%{transform:translateX(5vw) translateY(-3px) rotate(-3deg)}75%,100%{transform:translateX(0) translateY(0) rotate(0)}}
-@keyframes dotReach{0%,47%{opacity:0;transform:rotate(65deg) scale(.7)}58%{opacity:1;transform:rotate(-20deg) scale(1)}70%,100%{opacity:1;transform:rotate(-38deg) scale(1)}}
-@keyframes dotReachLow{0%,48%{opacity:0;transform:rotate(50deg) scale(.7)}60%{opacity:1;transform:rotate(10deg)}75%,100%{opacity:1;transform:rotate(-16deg)}}
-@keyframes dotRealLift{0%,43%{opacity:.9;transform:translateY(75px) scale(.48) rotate(-6deg)}50%{transform:translateY(70px) scale(.48) rotate(-6deg)}65%{transform:translateY(28px) scale(.7) rotate(3deg)}79%{transform:translateY(-9px) scale(1.035) rotate(-1deg)}88%{transform:translateY(4px) scale(.99) rotate(.4deg)}100%{opacity:1;transform:translateY(0) scale(1) rotate(0)}}
-@media(prefers-reduced-motion:reduce){#productShowcase .showcaseContent>div:last-child:before,#productShowcase .showcaseContent>div:last-child:after{animation:none!important;display:none}}
-
-/* Actual illustrated character pose sequence, not a CSS-drawn mascot */
-#productShowcase .showcaseContent>div:last-child{position:fixed!important;left:0!important;right:auto!important;bottom:5vh!important;width:clamp(145px,23vw,265px)!important;z-index:12!important;transform:none!important;transition:none!important;pointer-events:none}
-#productShowcase.fromRight .showcaseContent>div:last-child{left:auto!important;right:0!important;transform:scaleX(-1)!important}
-#productShowcase .showcaseContent>div:last-child:before,#productShowcase .showcaseContent>div:last-child:after{display:none!important}
-#productShowcase .showcaseMascot{width:100%!important;max-height:none!important;height:auto!important;animation:none!important;filter:drop-shadow(0 10px 9px #0002)}
-#productShowcase .showcasePhoto{animation:none!important;transition:transform .55s cubic-bezier(.2,.75,.25,1),opacity .3s!important;transform:translateY(70px) scale(.55)!important;opacity:.25!important}
-#productShowcase.pose-grip .showcasePhoto{transform:translateY(40px) scale(.63)!important;opacity:.9!important}
-#productShowcase.pose-lift .showcasePhoto{transform:translateY(-12px) scale(.84)!important;opacity:1!important}
-#productShowcase.pose-present .showcasePhoto{transform:translateY(0) scale(1)!important;opacity:1!important}
-#productShowcase .showcaseContent>div:last-child{animation:dotSpriteTravel 1.25s ease-out both!important}
-#productShowcase.fromRight .showcaseContent>div:last-child{animation-name:dotSpriteTravelRight!important}
-@keyframes dotSpriteTravel{0%{translate:-100vw 0}100%{translate:0 0}}
-@keyframes dotSpriteTravelRight{0%{translate:100vw 0}100%{translate:0 0}}
-@media(max-width:600px){#productShowcase .showcaseContent>div:last-child{width:125px!important;bottom:10vh!important}}
-@media(prefers-reduced-motion:reduce){#productShowcase .showcaseContent>div:last-child{animation:none!important}#productShowcase .showcasePhoto{transition:none!important;transform:none!important;opacity:1!important}}
-
-/* In-page pickup sequence: anchored to actual clicked product card */
-#dotPickupStage{position:fixed;inset:0;z-index:99998;pointer-events:none;overflow:hidden}
-#dotPickupActor{position:fixed;width:clamp(110px,15vw,190px);height:auto;transition:left .95s cubic-bezier(.3,.7,.2,1),top .95s cubic-bezier(.3,.7,.2,1);filter:drop-shadow(0 10px 9px #0003)}
-#dotPickupCard{position:fixed;object-fit:contain;border:5px solid white;border-radius:14px;background:white;box-shadow:0 14px 32px #0004;transition:left .75s cubic-bezier(.2,.75,.2,1),top .75s cubic-bezier(.2,.75,.2,1),width .75s,height .75s,transform .75s;transform-origin:center}
-@media(prefers-reduced-motion:reduce){#dotPickupActor,#dotPickupCard{transition:none!important}}
-
-/* Cinematic customer-only projection */
-#dotProjection{position:fixed;inset:0;z-index:999999;background:radial-gradient(circle at center,#262138 0%,#100e19 80%);overflow:hidden;direction:rtl}
-#dotProjection .dotProjectCharacter{position:absolute;width:clamp(110px,20vw,230px);bottom:5%;left:-260px;transition:left .85s ease-out,right .85s ease-out;z-index:4;filter:drop-shadow(0 10px 12px #0008)}
-#dotProjection.fromRight .dotProjectCharacter{left:auto;right:-260px;transform:scaleX(-1)}
-#dotProjection.entered .dotProjectCharacter{left:4%}
-#dotProjection.fromRight.entered .dotProjectCharacter{left:auto;right:4%}
-#dotProjection .dotProjectMachine{position:absolute;width:clamp(85px,13vw,145px);bottom:5%;left:19%;z-index:5;opacity:0;transform:scale(.25) rotate(-20deg);transition:opacity .5s,transform .65s cubic-bezier(.15,.85,.25,1)}
-#dotProjection.fromRight .dotProjectMachine{left:auto;right:19%;transform:scale(.25) rotate(20deg) scaleX(-1)}
-#dotProjection.unfold .dotProjectMachine{opacity:1;transform:scale(1) rotate(0)}
-#dotProjection.fromRight.unfold .dotProjectMachine{transform:scaleX(-1)}
-#dotProjection .dotProjectBeam{position:absolute;left:24%;bottom:21%;width:70vw;height:60vh;background:linear-gradient(90deg,#fff3,#fff1 60%,transparent);clip-path:polygon(0 45%,100% 0,100% 100%);filter:blur(13px);opacity:0;transition:opacity .7s;pointer-events:none}
-#dotProjection.fromRight .dotProjectBeam{left:auto;right:24%;transform:scaleX(-1)}
-#dotProjection.projected .dotProjectBeam{opacity:.8}
-#dotProjection .dotProjectScreen{position:absolute;inset:7% 8% 17%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;opacity:0;transform:scale(.2);filter:blur(15px);transition:transform 1s cubic-bezier(.2,.75,.25,1),opacity .7s,filter 1s;z-index:3;pointer-events:none}
-#dotProjection.projected .dotProjectScreen{opacity:1;transform:scale(1);filter:blur(0)}
-#dotProjection .dotProjectScreen img{max-width:100%;max-height:75%;object-fit:contain;border-radius:16px;box-shadow:0 0 80px #fff3,0 15px 55px #0008;background:#fff;padding:8px}
-#dotProjection .dotProjectScreen strong{color:white;font-size:clamp(20px,3vw,34px);text-shadow:0 2px 10px #000}
-#dotProjection .dotProjectClose{position:absolute;top:16px;right:16px;z-index:10;background:white;color:#263042;border:0;border-radius:25px;padding:12px 20px;font-weight:800;cursor:pointer}
-@media(max-width:600px){#dotProjection .dotProjectScreen{inset:12% 5% 26%}#dotProjection .dotProjectCharacter{width:110px}#dotProjection .dotProjectMachine{width:85px;left:25%}#dotProjection.fromRight .dotProjectMachine{right:25%;left:auto}}
-@media(prefers-reduced-motion:reduce){#dotProjection *{transition:none!important}}
-
-/* Stage lighting: visible catalog -> gradual dim -> projector beam -> image */
-#dotProjection{background:rgba(9,9,19,.06)!important;transition:background-color .75s ease!important}
-#dotProjection.entered{background:rgba(9,9,19,.42)!important}
-#dotProjection.unfold{background:rgba(9,9,19,.68)!important}
-#dotProjection.projected{background:rgba(9,9,19,.82)!important}
-#dotProjection .dotProjectBeam{opacity:0!important;transition:opacity 1.05s ease!important;mix-blend-mode:screen}
-#dotProjection.projected .dotProjectBeam{opacity:.9!important}
-#dotProjection .dotProjectScreen{transition:transform 1.25s cubic-bezier(.2,.75,.25,1),opacity 1.1s ease .18s,filter 1.1s ease!important}
-@media(prefers-reduced-motion:reduce){#dotProjection{background:rgba(9,9,19,.82)!important}}
-
-/* Optical alignment: projector lens -> centered projection, mascot operates projector */
-#dotProjection .dotProjectBeam{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;left:0!important;right:0!important;bottom:auto!important;transform:none!important;clip-path:polygon(var(--lens-x,85%) var(--lens-y,82%),var(--screen-left,20%) var(--screen-top,22%),var(--screen-left,20%) var(--screen-bottom,70%))!important;background:radial-gradient(ellipse at var(--lens-x,85%) var(--lens-y,82%),rgba(255,244,201,.66),rgba(255,247,216,.28) 35%,rgba(255,255,255,.06) 72%,transparent 100%)!important;filter:blur(8px)!important;z-index:2!important}
-#dotProjection.fromRight .dotProjectBeam{transform:none!important}
-#dotProjection .dotProjectCharacter{left:-260px!important;bottom:4%!important}
-#dotProjection.fromRight .dotProjectCharacter{left:auto!important;right:-260px!important}
-#dotProjection.entered .dotProjectCharacter{left:6%!important}
-#dotProjection.fromRight.entered .dotProjectCharacter{left:auto!important;right:6%!important}
-#dotProjection .dotProjectMachine{left:20%!important;bottom:5%!important}
-#dotProjection.fromRight .dotProjectMachine{left:auto!important;right:20%!important}
-#dotProjection.unfold .dotProjectCharacter{left:11%!important}
-#dotProjection.fromRight.unfold .dotProjectCharacter{left:auto!important;right:11%!important}
-#dotProjection .dotProjectScreen{z-index:6!important}
-@media(max-width:600px){#dotProjection .dotProjectMachine{left:26%!important}#dotProjection.fromRight .dotProjectMachine{right:26%!important;left:auto!important}}
+#productShowcase .showcasePanel{width:min(760px,100%);max-height:92vh;overflow:auto;position:relative;background:#fff;border-radius:20px;padding:24px;box-shadow:0 20px 65px #0005;text-align:center}
+#productShowcase .showcaseClose{position:absolute;top:10px;left:10px;background:#263e5b;color:white;border-radius:50%;width:42px;height:42px;padding:0}
+#productShowcase .showcasePhoto{display:block;max-width:100%;width:auto;height:auto;max-height:65vh;object-fit:contain;margin:0 auto;border-radius:12px}
+#productShowcase .showcaseCaption{font-size:clamp(20px,3vw,30px);margin:15px 0 7px}
+#productShowcase .showcaseInfo{color:#475569}
 </style></head><body><div id="authPanel" class="auth box hidden"><h2>📦 כניסה ל-Dot - מלאי</h2><p class="muted">כניסת מנהל באמצעות מייל וסיסמה. לשמירה קבועה השתמש במנהל הסיסמאות של הדפדפן.</p><form id="login" method="post" action="#" autocomplete="on"><input id="email" type="email" name="username" autocomplete="username" placeholder="כתובת האימייל" required><input id="password" type="password" name="password" autocomplete="current-password" placeholder="סיסמה" required><button class="main">כניסה</button></form><p id="loginMsg" aria-live="polite"></p></div>
 <div id="app" class="wrap"><header><div><h1 id="siteTitle">DoT Studio</h1><small id="who"></small></div><div class="row"><button id="adminButton" type="button">כניסת מנהל</button><button id="designOpen" type="button">✨ סטודיו לעיצוב</button><button id="reload">רענון</button><button class="main" id="add">＋ הוספת מוצר</button><button id="logout">התנתקות</button></div></header>
 <section id="brandHero" class="brandHero"><img src="dot-new-logo.png" alt="DoT - When creativity connects"><div class="brandCopy"><span>WELCOME TO DoT</span><h2>DoT | המקום שבו רעיונות הופכים למציאות</h2><p>מגלים. מתאהבים. יוצרים.</p><a href="#products">גלו את הקולקציה ↓</a></div></section><div class="stats"><div class="stat">מוצרים<strong id="metricProducts">0</strong></div><div class="stat">יחידות<strong id="metricUnits">0</strong></div><div class="stat">מלאי אוזל<strong id="metricLow">0</strong></div><div class="stat">אזל מהמלאי<strong id="metricOut">0</strong></div></div>
 <div class="inputs"><input id="search" placeholder="חיפוש מוצר..."><select id="catFilter"><option value="">כל הקטגוריות</option></select><select id="stateFilter"><option value="">כל מצבי המלאי</option><option value="low">מלאי אוזל</option><option value="out">אזל מהמלאי</option><option value="ok">במלאי</option></select></div>
 <div class="gridLayout"><main><h2 id="catalogTitle">הבחירות של DoT ✨</h2><div id="products" class="catalog"></div><div id="pagination" style="text-align:center;margin:22px 0"><button id="loadMore" class="main" type="button">הצג עוד מוצרים</button><p id="pageInfo" class="muted" aria-live="polite"></p></div></main><aside class="box"><h2>🔔 התראות מלאי</h2><div id="alerts"></div></aside></div><p class="footer" id="status">כל שינוי נשמר אוטומטית בענן לאחר הפעולה, ללא ייצוא/ייבוא קבצים.</p></div>
 <div class="shade" id="designShade"><div class="dialog designDialog" role="dialog" aria-modal="true" aria-labelledby="designTitle"><div class="designTop"><h2 id="designTitle">✨ DoT Motion Studio <small style="font-size:12px;color:#64748b">גרסה 13</small></h2><button id="designCloseTop" style="background:#b91c1c;color:white;border:2px solid #fff;padding:12px 18px;font-weight:700;cursor:pointer" type="button" aria-label="סגור וחזור לניהול מלאי">✕ סגור וחזור לניהול</button></div><p class="muted">עיצובי אירועים ללא API בתשלום. העיצוב יפורסם רק לאחר שמירה והפעלה.</p><form id="designForm"><section class="aiAssistant"><h3>🤖 עוזר AI לעיצוב (אופציונלי)</h3><p class="muted">תאר את העיצוב שתרצה. ה־AI יציע כותרת, צבעים ופריסה. התמונות שלך יישארו בשליטתך. אם המכסה נגמרת, המשך כרגיל בטופס הידני שמתחת.</p><label for="aiRequest">מה תרצה לעצב?</label><textarea id="aiRequest" placeholder="לדוגמה: עיצוב יוקרתי ליום האם, עם תמונות פרחים שאעלה, ורוד ושמנת..."></textarea><div class="row"><button id="aiSuggest" type="button" class="main">✨ הצע עיצוב באמצעות AI</button><button id="aiApply" type="button" disabled>החל את ההצעה בטופס</button></div><div id="aiResult" class="muted" aria-live="polite"></div></section><label>שם העיצוב</label><input id="dName" required placeholder="למשל: יום האם"><label>סגנון / אירוע</label><select id="dPreset"><option value="mothers">יום האם - ורוד ושמנת</option><option value="spring">אביב - ירוק ופרחים</option><option value="holiday">חגיגי - זהב ושמנת</option><option value="eid">חג הקורבן - ירוק וזהב</option><option value="family">יום המשפחה - ורוד ותכלת</option><option value="rosh">ראש השנה - זהב ודבש</option><option value="christmas">Christmas - ירוק ואדום</option><option value="winter">חורף - כחול קרח</option><option value="summer">קיץ - טורקיז ושמש</option><option value="autumn">סתיו - כתום ונחושת</option><option value="birthday">יום הולדת ל-DoT</option><option value="school">Back to School</option><option value="custom">התאמה אישית</option></select><label>כותרת שיווקית</label><input id="dHeadline" required maxlength="100"><label>משפט משלים</label><input id="dSubtitle" maxlength="140"><div class="fields"><div><label>צבע ראשי</label><input id="dPrimary" type="color" value="#842b47"></div><div><label>צבע רקע</label><input id="dBg" type="color" value="#fff3f1"></div></div><section class="motionEditor"><h3>✨ רקעים חיים ואפקטים</h3><p class="muted">8 רקעים מצולמים עם אנימציות. ההשפעה היא על תצוגת הלקוחות בלבד.</p><label for="dMotion">רקע מונפש</label><select id="dMotion"></select><label for="dEffect">אפקט לכרטיסי מוצרים</label><select id="dEffect"><option value="glass">Glass / זכוכית</option><option value="classic">קלאסי</option><option value="float">ריחוף עדין</option><option value="outline">מסגרת זוהרת</option><option value="minimal">מינימליסטי</option></select><label for="dIntensity">עוצמת תנועה</label><select id="dIntensity"><option value="soft">עדינה</option><option value="normal" selected>רגילה</option><option value="strong">מודגשת</option><option value="off">ללא תנועה</option></select><div id="motionMini" class="motionMini" aria-label="תצוגה מקדימה של הרקע"><span>תצוגת רקע חי</span></div></section><details open style="margin:14px 0;padding:12px;border:1px solid #ccd5e6;border-radius:12px"><summary style="cursor:pointer;font-weight:700">🎨 צבעים נוספים (אופציונלי)</summary><p class="muted">השאר ריק כדי להשתמש בעיצוב הרגיל.</p><div hidden><label>פונט לכותרת</label><select id="dFont"><option value="">ברירת מחדל</option><option value="Arial, sans-serif">Arial</option><option value="Georgia, serif">Georgia</option><option value="Tahoma, sans-serif">Tahoma</option><option value="'Times New Roman', serif">Times New Roman</option></select><label>גודל כותרת</label><select id="dFontSize"><option value="">ברירת מחדל</option><option value="30px">קטן</option><option value="42px">בינוני</option><option value="54px">גדול</option></select></div><label>צבע כותרת (רשות)</label><input type="color" id="dTitleColor" value="#ffffff"><label><input type="checkbox" id="dUseTitleColor"> השתמש בצבע הכותרת שבחרתי</label><label>צבע כפתורים (רשות)</label><input type="color" id="dButtonColor" value="#842b47"><label><input type="checkbox" id="dUseButtonColor"> השתמש בצבע הכפתורים שבחרתי</label></details><label>תמונת באנר</label><input id="dHero" type="file" accept="image/*"><p class="muted">תמונת הבאנר תישמר ב־Supabase Storage. רקע האתר נקבע לפי צבע הרקע שבחרת.</p><label for="dMode">מתי להפעיל את העיצוב?</label><select id="dMode"><option value="now">🟢 הפעל עכשיו, ללא תאריך סיום</option><option value="scheduled">📅 הפעל בטווח תאריכים</option><option value="annual">🔁 חוזר כל שנה</option><option value="draft">💾 שמור כטיוטה בלבד</option></select><div id="dDateFields" class="fields hidden"><div><label>מתאריך (שעון ישראל)</label><input id="dStart" type="datetime-local"></div><div><label>עד תאריך (שעון ישראל)</label><input id="dEnd" type="datetime-local"></div></div><div class="row" style="margin-top:14px"><button class="main" type="button" id="designPreview">תצוגה מקדימה</button><button class="main" type="submit" id="designSave">שמירת העיצוב</button><button type="button" id="designCancel">סגירה</button><button type="button" id="designReset">הצגת עיצוב מקורי</button></div><div id="designPreviewBox" class="hidden" style="margin:16px 0;padding:18px;border-radius:16px;min-height:170px;background:#fff3f1"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center"><div><h2 id="previewHeadline"></h2><p id="previewSubtitle"></p><button type="button" id="previewDemoButton">גלו את הקולקציה</button></div><div><img id="previewHeroImage" alt="תצוגת הבאנר" style="max-width:100%;max-height:180px;object-fit:cover;border-radius:12px"></div></div><div id="previewExtra" class="hidden" style="margin:12px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px"><div><strong>רקע האתר</strong><div id="previewBackground" style="height:150px;border-radius:12px;background-size:cover;background-position:center;border:1px solid #ddd"></div></div><div><strong>קישוט</strong><img id="previewDecor" alt="תמונה דקורטיבית" style="width:100%;height:150px;object-fit:contain;border-radius:12px;border:1px solid #ddd"></div></div></div><p id="designMsg" class="error" aria-live="polite"></p></form><h3>עיצובים שמורים</h3><div id="designList"></div></div></div><div class="shade" id="shade"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="title"><h2 id="title">מוצר חדש</h2><form id="editor"><div class="fields"><div><label>שם מוצר כללי / קטגוריה *</label><input id="category" required list="cats"><datalist id="cats"></datalist></div><div><label>תת-מוצר *</label><input id="name" required></div><div><label>מחיר קנייה ₪ *</label><input id="cost" type="number" min="0" step="0.01" required></div><div><label>מחיר מכירה ₪ *</label><input id="price" type="number" min="0" step="0.01" required></div><div><label>יחידות *</label><input id="quantity" type="number" min="0" step="1" required></div><div><label>סף מלאי אוזל *</label><input id="threshold" type="number" min="1" step="1" required></div></div><label>תמונת מוצר</label><input id="file" type="file" accept="image/*"><img class="preview hidden" id="preview" alt="תמונה נוכחית"><button type="button" id="removePhoto">הסרת תמונה</button><div class="row"><button type="button" id="cancel">ביטול</button><button class="main" type="submit" id="save">שמירת מוצר</button></div><div class="error" id="error" aria-live="polite"></div></form></div></div>
-<div id="productShowcase" role="dialog" aria-modal="true" aria-labelledby="showcaseTitle" aria-hidden="true"><div class="showcasePanel"><button type="button" id="showcaseClose" class="showcaseClose" aria-label="סגירה">✕</button><div class="showcaseContent"><div><img id="showcasePhoto" class="showcasePhoto" alt="תמונת מוצר מוגדלת"><h2 id="showcaseTitle" class="showcaseCaption"></h2><p id="showcaseInfo" class="showcaseInfo"></p></div><div><img class="showcaseMascot" src="dot-pose-1.webp" alt="הדמות של DoT מציגה את המוצר"><p class="showcaseInfo">✨ תראו מה בחרתם!</p></div></div></div></div><script type="module">
+<div id="productShowcase" role="dialog" aria-modal="true" aria-labelledby="showcaseTitle" aria-hidden="true"><div class="showcasePanel"><button type="button" id="showcaseClose" class="showcaseClose" aria-label="סגירה">✕</button><img id="showcasePhoto" class="showcasePhoto" alt="תמונת מוצר מוגדלת"><h2 id="showcaseTitle" class="showcaseCaption"></h2><p id="showcaseInfo" class="showcaseInfo"></p></div></div><script type="module">
 // Fill these two public values from your Supabase project, not API secrets.
 const SUPABASE_URL='https://yvuasctfnpzmxqheqbgs.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_BfgGxDQzNI-fv7t34zG5LA_ALuGwSPT';
@@ -220,7 +103,7 @@ async function loadCategories(){const {data,error}=await db.from('public_product
 $('loadMore').onclick=()=>loadPublic(false);if(db)loadCategories();
 function render(){let cats=adminMode?[...new Set(products.map(x=>x.category))].sort():publicCategories;const selected=$('catFilter').value;$('catFilter').innerHTML='<option value="">כל הקטגוריות</option>'+cats.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');$('catFilter').value=cats.includes(selected)?selected:'';$('cats').innerHTML=cats.map(x=>`<option value="${esc(x)}"></option>`).join('');$('metricProducts').textContent=products.length;$('metricUnits').textContent=products.reduce((a,x)=>a+x.quantity,0);$('metricLow').textContent=products.filter(x=>state(x)==='low').length;$('metricOut').textContent=products.filter(x=>state(x)==='out').length;
 const al=products.filter(x=>state(x)!=='ok').sort((a,b)=>(state(a)==='out'?-1:1)-(state(b)==='out'?-1:1));$('alerts').innerHTML=al.length?al.map(x=>`<div class="alert ${state(x)==='out'?'out':''}"><b>${state(x)==='out'?'אזל מהמלאי':'מלאי אוזל'}</b><div>${esc(x.name)}: ${x.quantity} יחידות</div></div>`).join(''):'<p class="muted">אין כרגע התראות 🎉</p>';
-const t=$('search').value.trim().toLowerCase(),cat=$('catFilter').value,st=$('stateFilter').value;const view=products.filter(x=>(x.name+' '+x.category).toLowerCase().includes(t)&&(!cat||x.category===cat)&&(!st||state(x)===st));$('products').innerHTML=view.length?view.map(x=>!adminMode?`<article class="product" tabindex="0" role="button" aria-label="פתיחת פרטי מוצר"><div class="img">${x.image_data?`<img loading="lazy" decoding="async" alt="${esc(x.name)}" src="${esc(x.image_data)}">`:'📦'}${x.quantity===0?'<span class="badge out">אזל מהמלאי</span>':''}</div><small>${esc(x.category)}</small><h3>${esc(x.name)}</h3><div class="kv"><strong>מחיר: ${cash(x.price)}</strong></div><div>${x.quantity===0?'אזל מהמלאי':`כמות יחידות: ${x.quantity}`}</div></article>`:`<article class="product"><div class="img">${x.image_data?`<img loading="lazy" decoding="async" alt="${esc(x.name)}" src="${esc(x.image_data)}">`:'📦'}${state(x)==='out'?'<span class="badge out">אזל מהמלאי</span>':state(x)==='low'?'<span class="badge">מלאי אוזל</span>':''}</div><small>${esc(x.category)}</small><h3>${esc(x.name)}</h3><div class="kv"><span>קנייה ${cash(x.cost)}</span><span>מכירה ${cash(x.price)}</span></div><div class="row"><button data-act="minus" data-id="${x.id}">−</button><b>${x.quantity}</b><button data-act="plus" data-id="${x.id}">+</button><button data-act="edit" data-id="${x.id}">עריכה</button><button data-act="delete" data-id="${x.id}">מחיקה</button></div></article>`).join(''):'<div class="box muted">אין מוצרים להצגה.</div>'}
+const t=$('search').value.trim().toLowerCase(),cat=$('catFilter').value,st=$('stateFilter').value;const view=products.filter(x=>(x.name+' '+x.category).toLowerCase().includes(t)&&(!cat||x.category===cat)&&(!st||state(x)===st));$('products').innerHTML=view.length?view.map(x=>!adminMode?`<article class="product" tabindex="0" role="button" aria-label="פתיחת פרטי מוצר"><div class="img">${x.image_data?`<img loading="lazy" decoding="async" alt="${esc(x.name)}" src="${esc(x.image_data)}">`:'📦'}</div><small>${esc(x.category)}</small><h3>${esc(x.name)}</h3><div class="kv"><strong>מחיר: ${cash(x.price)}</strong></div></article>`:`<article class="product"><div class="img">${x.image_data?`<img loading="lazy" decoding="async" alt="${esc(x.name)}" src="${esc(x.image_data)}">`:'📦'}${state(x)==='out'?'<span class="badge out">אזל מהמלאי</span>':state(x)==='low'?'<span class="badge">מלאי אוזל</span>':''}</div><small>${esc(x.category)}</small><h3>${esc(x.name)}</h3><div class="kv"><span>קנייה ${cash(x.cost)}</span><span>מכירה ${cash(x.price)}</span></div><div class="row"><button data-act="minus" data-id="${x.id}">−</button><b>${x.quantity}</b><button data-act="plus" data-id="${x.id}">+</button><button data-act="edit" data-id="${x.id}">עריכה</button><button data-act="delete" data-id="${x.id}">מחיקה</button></div></article>`).join(''):'<div class="box muted">אין מוצרים להצגה.</div>'}
 function show(x=null){editing=x;photo=x?.image_data||'';$('editor').reset();for(const k of ['category','name','cost','price','quantity','threshold'])$(k).value=x?.[k]??'';$('title').textContent=x?'עריכת מוצר':'הוספת מוצר';$('error').textContent='';updatePreview();$('shade').classList.add('show');$('category').focus()}
 function updatePreview(){$('preview').src=photo||'';$('preview').classList.toggle('hidden',!photo)}const close=()=>$('shade').classList.remove('show');$('add').onclick=()=>show();$('cancel').onclick=close;$('shade').onclick=e=>{if(e.target===$('shade'))close()};$('removePhoto').onclick=()=>{photo='';$('file').value='';updatePreview()};
 $('file').onchange=e=>{let file=e.target.files[0];if(!file)return;if(!file.type.startsWith('image/')){alert('יש לבחור תמונה');return}const reader=new FileReader();reader.onload=()=>{let image=new Image();image.onload=()=>{let r=Math.min(1,720/image.width,720/image.height),c=document.createElement('canvas');c.width=Math.round(image.width*r);c.height=Math.round(image.height*r);c.getContext('2d').drawImage(image,0,0,c.width,c.height);photo=c.toDataURL('image/jpeg',.7);updatePreview()};image.src=reader.result};reader.readAsDataURL(file)};
@@ -257,58 +140,12 @@ $('designReset').onclick=async()=>{if(!confirm('להשהות את כל העיצ�
 $('search').oninput=()=>{if(adminMode)return render();clearTimeout(searchTimer);searchTimer=setTimeout(()=>loadPublic(true),350)};$('catFilter').onchange=()=>adminMode?render():loadPublic(true);$('stateFilter').onchange=render;$('reload').onclick=load;document.addEventListener('visibilitychange',()=>{if(!document.hidden&&adminMode&&user)load()});window.addEventListener('focus',()=>{if(adminMode&&user)load()});$('logout').onclick=async()=>{adminMode=false;user=null;previewDesign=null;await db.auth.signOut();setMode();await load()};
 
 
-// Customer projector experience. Product remains linked to clicked catalog card.
-let dotProjectionBusy=false;
-$('products').addEventListener('click',async e=>{
- if(adminMode||dotProjectionBusy)return;
- const card=e.target.closest('.product');if(!card)return;
- const photo=card.querySelector('img');if(!photo?.src)return;
- e.stopImmediatePropagation();dotProjectionBusy=true;
- const fromRight=Math.random()<.5;
- const stage=document.createElement('div');stage.id='dotProjection';stage.setAttribute('role','dialog');stage.setAttribute('aria-modal','true');stage.setAttribute('aria-label','תצוגת מוצר מוגדלת');
- const character=document.createElement('img');character.className='dotProjectCharacter';character.src='dot-pose-1.webp';character.alt='';
- const machine=document.createElement('img');machine.className='dotProjectMachine';machine.src='dot-projector.webp';machine.alt='';
- const beam=document.createElement('div');beam.className='dotProjectBeam';
- const screen=document.createElement('div');screen.className='dotProjectScreen';
- const picture=document.createElement('img');picture.src=photo.src;picture.alt=photo.alt||'תמונת מוצר';
- const caption=document.createElement('strong');caption.textContent=card.querySelector('h3,h2')?.textContent||'';
- const close=document.createElement('button');close.type='button';close.className='dotProjectClose';close.textContent='✕ סגירה';close.setAttribute('aria-label','סגירת תצוגת מוצר');
- screen.append(picture,caption);stage.append(beam,character,machine,screen,close);document.body.append(stage);
- stage.classList.toggle('fromRight',fromRight);
- const previousOverflow=document.body.style.overflow;document.body.style.overflow='hidden';
- let closed=false;
- const finish=()=>{if(closed)return;closed=true;stage.remove();document.body.style.overflow=previousOverflow;document.removeEventListener('keydown',esc);dotProjectionBusy=false;card.focus?.()};
- const esc=ev=>{if(ev.key==='Escape')finish()};
- close.addEventListener('click',finish);stage.addEventListener('click',ev=>{if(ev.target===stage)finish()});document.addEventListener('keydown',esc);
- const pause=ms=>new Promise(r=>setTimeout(r,ms));
- const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(reduced){stage.classList.add('projected');character.src='dot-pose-3.webp';close.focus();return}
- await pause(60);if(closed)return;stage.classList.add('entered');character.src='dot-pose-2.webp';
- await pause(850);if(closed)return;character.src='dot-pose-3.webp';stage.classList.add('smile');
- await pause(750);if(closed)return;stage.classList.add('unfold');character.src='dot-pose-3.webp';
- await pause(700);if(closed)return;
- const lens=machine.getBoundingClientRect(),projection=screen.getBoundingClientRect();
- const lensX=fromRight?lens.left+lens.width*.18:lens.right-lens.width*.18;
- const lensY=lens.top+lens.height*.35;
- const edgeX=fromRight?projection.right:projection.left;
- stage.style.setProperty('--lens-x',lensX+'px');stage.style.setProperty('--lens-y',lensY+'px');
- stage.style.setProperty('--screen-left',edgeX+'px');stage.style.setProperty('--screen-top',(projection.top+projection.height*.08)+'px');stage.style.setProperty('--screen-bottom',(projection.bottom-projection.height*.08)+'px');
- stage.classList.add('projected');close.focus();
-},true);
-
-// Customer-only product showcase. Never opens in admin mode.
-const showcase=$('productShowcase');let showcaseReturnFocus=null;
-function closeShowcase(){showcase.classList.remove('show');showcase.setAttribute('aria-hidden','true');document.body.style.overflow='';if(showcaseReturnFocus?.isConnected)showcaseReturnFocus.focus()}
-$('showcaseClose').addEventListener('click',closeShowcase);
-showcase.addEventListener('click',e=>{if(e.target===showcase)closeShowcase()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&showcase.classList.contains('show'))closeShowcase()});
-$('products').addEventListener('click',e=>{if(adminMode)return;const card=e.target.closest('.product');if(!card)return;const cards=[...$('products').querySelectorAll('.product')];const item=products[cards.indexOf(card)];if(!item)return;showcaseReturnFocus=card;showcase.classList.toggle('fromRight',Math.random()<.5);$('showcaseTitle').textContent=item.name;$('showcaseInfo').textContent=`${item.category} · ${cash(item.price)}${item.quantity===0?' · אזל מהמלאי':''}`;$('showcasePhoto').src=item.image_data||'';$('showcasePhoto').alt=item.name;showcase.classList.remove('show');void showcase.offsetWidth;showcase.classList.add('show');
-showcase.classList.remove('pose-grip','pose-lift','pose-present');showcase.classList.add('pose-present');
-if(window.dotPoseTimers)window.dotPoseTimers.forEach(clearTimeout);
-const mascotFrame=showcase.querySelector('.showcaseMascot');
-const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const steps=reduce?[[0,6,'pose-present']]:[[0,1,''],[240,2,''],[490,1,''],[730,2,''],[980,3,''],[1330,4,'pose-grip'],[1700,5,'pose-lift'],[2170,6,'pose-present']];
-window.dotPoseTimers=steps.map(([ms,frame,stage])=>setTimeout(()=>{if(!showcase.classList.contains('show'))return;mascotFrame.src='dot-pose-'+frame+'.webp';if(stage)showcase.classList.add(stage)},ms));
-showcase.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';$('showcaseClose').focus()});
+  // Simple customer-only product preview.
+  const showcase=$('productShowcase');let showcaseReturnFocus=null;
+  function closeShowcase(){showcase.classList.remove('show');showcase.setAttribute('aria-hidden','true');document.body.style.overflow='';if(showcaseReturnFocus?.isConnected)showcaseReturnFocus.focus()}
+  $('showcaseClose').addEventListener('click',closeShowcase);
+  showcase.addEventListener('click',e=>{if(e.target===showcase)closeShowcase()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&showcase.classList.contains('show'))closeShowcase()});
+  $('products').addEventListener('click',e=>{if(adminMode)return;const card=e.target.closest('.product');if(!card)return;const cards=[...$('products').querySelectorAll('.product')];const item=products[cards.indexOf(card)];if(!item)return;showcaseReturnFocus=card;$('showcaseTitle').textContent=item.name;$('showcaseInfo').textContent=`${item.category} · ${cash(item.price)}`;$('showcasePhoto').src=item.image_data||'';$('showcasePhoto').alt=item.name;showcase.classList.add('show');showcase.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';$('showcaseClose').focus()});
 $('products').addEventListener('keydown',e=>{if(adminMode||!['Enter',' '].includes(e.key))return;const card=e.target.closest('.product');if(!card)return;e.preventDefault();card.click()});
 </script></body></html>
